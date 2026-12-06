@@ -4,7 +4,8 @@ import { NextResponse } from "next/server";
 import { getUserv2 } from "@/utils/getUser";
 import { anonymizeChat } from "@/utils/chat/anonymize";
 import { getMessages, sendMessage, removeMessagesByTime, ChatError, RoomNotFoundError } from "@/service/chatService";
-import { RoomDeletingError } from "@/repository/chatRepository";
+import { deleteMessagesBetween, RoomDeletingError } from "@/repository/chatRepository";
+import { getDateRange } from "@/utils/chat/adminHistory";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -33,6 +34,7 @@ export async function GET(request, { params }) {
     if (!user.login) { return failure("Authentication required", 401); }
 
     const { searchParams } = new URL(request.url);
+    const date = searchParams.get("date");
     const before = searchParams.get("before") ?? undefined;
     const after = searchParams.get("after") ?? undefined;
     const rawLimit = searchParams.get("limit");
@@ -40,7 +42,7 @@ export async function GET(request, { params }) {
 
     if (before != null && after != null) { return failure("before and after cannot be combined", 400); }
 
-    const page = await getMessages(id, { before, after, limit });
+    const page = await getMessages(id, { before, after, limit, range: getDateRange(date) });
     const messages = page.messages.map(anonymizeChat);
 
     return success({
@@ -79,7 +81,7 @@ export async function POST(request, { params }) {
 }
 
 /**
- * Deletes messages within the half-open time interval [from, to).
+ * Deletes messages by time interval or by inclusive message IDs.
  * @param {Request} request
  * @param {{params: {id: string}}} context
  * @returns {Promise<NextResponse>}
@@ -95,6 +97,12 @@ export async function DELETE(request, { params }) {
     const to = searchParams.get("to");
 
     if (!from || !to) { return failure("Both from and to are required", 400); }
-    return success(await removeMessagesByTime((await params).id, { from, to }));
+    const { id } = await params;
+    if (searchParams.get("by") === "message") {
+      const deletedCount = await deleteMessagesBetween(id, from, to);
+      if (deletedCount === null) return failure("Room or endpoint message not found", 404);
+      return success({ deletedCount });
+    }
+    return success(await removeMessagesByTime(id, { from, to }));
   } catch (error) { return handleError(error); }
 }

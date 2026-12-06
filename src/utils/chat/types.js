@@ -61,6 +61,7 @@
  * @property {string} [before]
  * @property {string} [after]
  * @property {number} [limit]
+ * @property {TimeRange} [range]
  */
 
 /**

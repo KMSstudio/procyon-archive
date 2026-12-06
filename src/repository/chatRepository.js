@@ -308,12 +308,19 @@ function pageFromRecent(snapshot, { after, limit }) {
 /**
  * Queries Firestore messages using decoded composite cursors.
  * @param {string} roomId
- * @param {{before?: MessageCursor|null, after?: MessageCursor|null, limit: number}} options
+ * @param {{before?: MessageCursor|null, after?: MessageCursor|null, limit: number, range?: TimeRange}} options
  * @returns {Promise<MessagePage>}
  */
-async function queryMessages(roomId, { before, after, limit }) {
+async function queryMessages(roomId, { before, after, limit, range }) {
   const direction = after ? "asc" : "desc";
   let query = messageOrder(messagesRef(roomId), direction);
+
+  if (range) {
+    const from = validateTime(range.from);
+    const to = validateTime(range.to);
+    if (from >= to) { throw new TypeError("from must be earlier than to"); }
+    query = query.where("createdAt", ">=", from).where("createdAt", "<", to);
+  }
 
   if (before || after) {
     const cursor = before || after;
@@ -348,7 +355,7 @@ export async function fetchMessage(roomId, messageId) {
  * @param {MessageQuery} options
  * @returns {Promise<MessagePage>}
  */
-export async function fetchMessagesByCursor(roomId, { before, after, limit: requestedLimit } = {}) {
+export async function fetchMessagesByCursor(roomId, { before, after, limit: requestedLimit, range } = {}) {
   assertRoomId(roomId);
   if (before != null && after != null) { throw new TypeError("before and after cannot be combined"); }
 
@@ -356,6 +363,7 @@ export async function fetchMessagesByCursor(roomId, { before, after, limit: requ
   const beforeCursor = before == null ? null : decodeMessageCursor(before);
   const afterCursor = after == null ? null : decodeMessageCursor(after);
 
+  if (range) { return queryMessages(roomId, { before: beforeCursor, after: afterCursor, limit, range }); }
   if (beforeCursor) { return queryMessages(roomId, { before: beforeCursor, limit }); }
   if (limit > RECENT_LIMIT) { return queryMessages(roomId, { after: afterCursor, limit }); }
 
@@ -591,6 +599,23 @@ export async function deleteMessagesByTime(roomId, { from, to } = {}) {
 export async function clearRoomMessages(roomId) {
   assertRoomId(roomId);
   return deleteMatching(roomId, ref => messageOrder(ref, "asc"));
+}
+
+export async function deleteMessagesBetween(roomId, fromId, toId) {
+  const [from, to] = await Promise.all([
+    fetchMessage(roomId, fromId),
+    fetchMessage(roomId, toId),
+  ]);
+  if (!from || !to) return null;
+  validateTime(from.createdAt);
+  validateTime(to.createdAt);
+  if (from.createdAt > to.createdAt || (from.createdAt === to.createdAt && from.id > to.id)) {
+    throw new TypeError("Start message must precede end message");
+  }
+
+  return deleteMatching(roomId, ref => messageOrder(ref)
+    .startAt(from.createdAt, from.id)
+    .endAt(to.createdAt, to.id));
 }
 
 /**

@@ -25,6 +25,7 @@ export default async function AdminPage() {
         <p><Link href="/admin/log" className="admin-href">로그 보기</Link></p>
         <p><Link href="/admin/user" className="admin-href">제보 보기</Link></p>
         <p><Link href="/admin/book" className="admin-href">도서 등록</Link></p>
+        <p><Link href="/admin/chat" className="admin-href">채팅 관리</Link></p>
       </div>
     </div>
   );

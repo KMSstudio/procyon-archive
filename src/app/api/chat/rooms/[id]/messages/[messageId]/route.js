@@ -21,7 +21,8 @@ export async function DELETE(request, { params }) {
     if (!user.login) { return failure("Authentication required", 401); }
     if (!user.admin) { return failure("Administrator permission required", 403); }
 
-    const result = await removeMessage((await params).id, params.messageId);
+    const { id, messageId } = await params;
+    const result = await removeMessage(id, messageId);
     return NextResponse.json({ ok: true, data: result });
   } catch (error) {
     if (error instanceof RoomNotFoundError || error instanceof MessageNotFoundError) { return failure(error.message, 404); }
