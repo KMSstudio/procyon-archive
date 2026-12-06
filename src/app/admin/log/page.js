@@ -11,8 +11,8 @@ import LogSection from "@/app/components/admin/logsection";
 // Constants
 import navData from "@/config/navConstant.json";
 // Utils
-import { getUserv2 } from "@/utils/auth";
-import { fetchAllUser } from "@/utils/database/userDB";
+import { getUserv2 } from "@/utils/getUser";
+import { fetchAllUser } from "@/repository/userDB";
 
 export default async function AdminPage() {
   // Load Static data

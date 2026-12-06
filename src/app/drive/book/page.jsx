@@ -6,8 +6,8 @@ import "@/styles/drive.css";
 import BookList from "@/app/components/list/BookList";
 import EOBookList from "./EOBookList";
 // Utils
-import { getUserv2 } from "@/utils/auth";
-import { getAllDBBooks } from "@/utils/database/bookDB";
+import { getUserv2 } from "@/utils/getUser";
+import { getAllDBBooks } from "@/repository/bookDB";
 // Constants
 import coreTags from "@/config/view/coreTag.json";
 // Logger

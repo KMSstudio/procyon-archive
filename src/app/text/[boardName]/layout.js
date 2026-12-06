@@ -11,11 +11,11 @@ import NoLoginComponent from "@/app/drive/no-login";
 import navData from "@/config/navConstant.json";
 import boardConfig from "@/config/board-config.json";
 // Utils
-import { getUserv2 } from "@/utils/auth";
-import { updateUserAccessDate } from "@/utils/database/userDB";
+import { getUserv2 } from "@/utils/getUser";
+import { updateUserAccessDate } from "@/repository/userDB";
 
 export default async function DriveLayout({ children, params }) {
-  const { boardName } = params;
+  const { boardName } = await params;
   const userData = await getUserv2();
   const content = userData.login ? children : <NoLoginComponent />;
   

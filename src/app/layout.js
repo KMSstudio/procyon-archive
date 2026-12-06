@@ -1,10 +1,14 @@
 /* @/app/layout.js */
 
-import { Inter } from "next/font/google";
+import localFont from "next/font/local";
 import AuthProvider from "./components/main/SessionProvider";
 import "@/styles/index.css";
 
-const inter = Inter({ subsets: ["latin"] });
+const inter = localFont({
+  src: "../../public/font/InterVariable.woff2",
+  weight: "100 900",
+  display: "swap",
+});
 
 // Default metadata
 export const metadata = {
@@ -31,7 +35,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <head> <meta name="google" content="notranslate" /> </head>
+      <head><meta name="google" content="notranslate" /></head>
       <body className={inter.className} style={{ width: "100vw", height: "100vh" }}>
         <AuthProvider>{children}</AuthProvider>
       </body>

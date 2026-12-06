@@ -4,7 +4,7 @@ import TrackClient from "@/app/components/MixPanel";
 // Utils (Google Drive)
 import { getExamFiles } from "@/utils/exam/examShow";
 // Utils (User Logger)
-import { getUserv2 } from "@/utils/auth";
+import { getUserv2 } from "@/utils/getUser";
 import logger from "@/utils/logger";
 // Utils (Exam Statistics)
 import { countView } from "@/utils/exam/examStats";
@@ -14,6 +14,7 @@ import "@/styles/drive.css";
 import Link from "next/link";
 
 export default async function ReferencePage({ params }) {
+  params = await params;
   const path = params.path ? `exam/${params.path.join("/")}` : "exam";
 
   const userData = await getUserv2();

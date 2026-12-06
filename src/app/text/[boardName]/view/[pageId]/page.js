@@ -2,8 +2,8 @@
 
 // Utils
 import { getDriveText } from "@/utils/drive/text";
-import { getDBText } from "@/utils/database/textDB";
-import { getUserv2 } from "@/utils/auth";
+import { getDBText } from "@/repository/textDB";
+import { getUserv2 } from "@/utils/getUser";
 import logger from "@/utils/logger"
 // Components
 import MarkdownViewServer from "@/app/components/view/MarkdownViewServer";
@@ -14,7 +14,7 @@ import boardConfig from "@/config/board-config.json";
 import "@/styles/text.css";
 
 export default async function NoticeViewPage({ params }) {
-  const { boardName, pageId } = params;
+  const { boardName, pageId } = await params;
   const userData = await getUserv2();
   const boardMeta = boardConfig[boardName];
   

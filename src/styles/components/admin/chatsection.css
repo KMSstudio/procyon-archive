@@ -1,0 +1,111 @@
+.admin-chat-panel {
+  min-width: 0;
+  color-scheme: dark;
+}
+
+.admin-chat-panel__group {
+  min-width: 0;
+  margin: 0 0 12px;
+  padding: 8px 12px 12px;
+  border: 1px solid #444;
+}
+
+.admin-chat-panel__group:disabled {
+  opacity: 0.6;
+}
+
+.admin-chat-panel__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 8px;
+}
+
+.admin-chat-panel__field {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.admin-chat-panel__message-range {
+  display: grid;
+  gap: 8px;
+  flex: 1 1 22rem;
+  min-width: 0;
+}
+
+.admin-chat-panel__message-range .admin-chat-panel__field {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+}
+
+.admin-chat-panel__control,
+.admin-chat-panel__button {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  padding: 6px 8px;
+  border: 1px solid #444;
+  border-radius: 4px;
+  background: #222;
+  color: #fff;
+  font: inherit;
+}
+
+a.admin-chat-panel__button {
+  display: inline-block;
+  text-decoration: none;
+}
+
+.admin-chat-panel--delete :is(.admin-chat-panel__control, .admin-chat-panel__button) {
+  block-size: 2.375rem;
+  padding-block: 0;
+}
+
+.admin-chat-panel__button:not(:disabled),
+.admin-chat-panel__checkbox:not(:disabled) {
+  cursor: pointer;
+}
+
+.admin-chat-panel__button:not(:disabled):hover {
+  background: #333;
+}
+
+.admin-chat-panel__button:disabled {
+  opacity: 0.55;
+}
+
+.admin-chat-panel__button--danger {
+  color: rgb(247, 143, 30);
+}
+
+.admin-chat-panel__messages {
+  margin: 12px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.admin-chat-panel__message {
+  padding: 8px 0;
+  border-bottom: 1px solid #333;
+}
+
+.admin-chat-panel__metadata,
+.admin-chat-panel__text {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.admin-chat-panel__metadata {
+  color: #aaa;
+  font-size: 0.875rem;
+}
+
+.admin-chat-panel__text {
+  margin-top: 4px;
+  white-space: pre-wrap;
+}

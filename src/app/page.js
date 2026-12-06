@@ -8,9 +8,9 @@ import Sidebar from "@/app/components/main/Sidebar";
 // Constants
 import navData from "@/config/navConstant.json";
 // Utils
-import { updateUserAccessDate } from "@/utils/database/userDB"
-import { getRecentDBTexts } from "@/utils/database/textDB";
-import { getUserv2 } from "@/utils/auth";
+import { updateUserAccessDate } from "@/repository/userDB"
+import { getRecentDBTexts } from "@/repository/textDB";
+import { getUserv2 } from "@/utils/getUser";
 // Loggers
 import logger from "@/utils/logger";
 import TrackClient from "@/app/components/MixPanel";
@@ -25,7 +25,7 @@ export const metadata = {
 export default async function HomePage() {
   // Load Static data
   const userData = await getUserv2();
-  const { navs = [], links = [], buttons = [] } = navData;
+  const { navs = [], buttons = [] } = navData;
   if (userData.login) { 
     logger.behavior(userData.fullName, "페이지 접속", "mainpage");
     updateUserAccessDate(userData.email);
@@ -36,7 +36,7 @@ export default async function HomePage() {
     <div className="main-container">
       <NavBar navs={navs} />
       <div className="content-container">
-        <Sidebar isAdmin={userData.admin} links={links} />
+        <Sidebar isAdmin={userData.admin} />
         <main id="main-content">
           <TrackClient user={{
               email: userData.email,
@@ -47,7 +47,6 @@ export default async function HomePage() {
             <h1>CSE: Archive</h1>
             <div className="main-content-title__under-title">
               <p className="main-content-title__description">Seoul National University - Computer Science and Engineering Archive</p>
-              {/* <Link href={`/text/notice/view/${post.id}`} className="main-content-title__recent-post">{post.title}</Link> */}
             </div>
           </div>
           <div className="buttons">

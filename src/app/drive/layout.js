@@ -5,8 +5,8 @@ import NavBar from "@/app/components/NavBar";
 import NoLoginComponent from "@/app/drive/no-login";
 // Constants
 import navData from "@/config/navConstant.json";
-import { getUserv2 } from "@/utils/auth";
-import { updateUserAccessDate } from "@/utils/database/userDB"
+import { getUserv2 } from "@/utils/getUser";
+import { updateUserAccessDate } from "@/repository/userDB"
 // Style (CSS)
 import "@/styles/drive.css";
 

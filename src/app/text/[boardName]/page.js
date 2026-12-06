@@ -8,12 +8,12 @@ import TrackClient from "@/app/components/MixPanel";
 // Constants
 import boardConfig from "@/config/board-config.json";
 // Utils
-import { getUserv2 } from "@/utils/auth";
-import { getRecentDBTexts } from "@/utils/database/textDB";
+import { getUserv2 } from "@/utils/getUser";
+import { getRecentDBTexts } from "@/repository/textDB";
 import logger from "@/utils/logger";
 
 export default async function BoardListPage({ params }) {
-  const { boardName } = params;
+  const { boardName } = await params;
   const posts = await getRecentDBTexts(boardName, 40, 1);
   
   const userData = await getUserv2();

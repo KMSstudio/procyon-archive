@@ -11,8 +11,8 @@ import { redirect } from "next/navigation";
 // Constants
 import navData from "@/config/navConstant.json";
 // Utils
-import { getUserv2 } from "@/utils/auth";
-import { fetchAllUser } from "@/utils/database/userDB";
+import { getUserv2 } from "@/utils/getUser";
+import { fetchAllUser } from "@/repository/userDB";
 import { getDriveFiles } from "@/utils/drive/show";
 
 export default async function AdminPage() {

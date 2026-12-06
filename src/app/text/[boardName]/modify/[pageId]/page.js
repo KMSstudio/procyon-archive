@@ -6,13 +6,13 @@ import "@/styles/text.css";
 // Components
 import ModifyCSRPage from "./csrpage";
 // Utils - Text
-import { getDBText } from "@/utils/database/textDB";
+import { getDBText } from "@/repository/textDB";
 import { getDriveText } from "@/utils/drive/text";
 // Utils - User
-import { getUserv2 } from "@/utils/auth";
+import { getUserv2 } from "@/utils/getUser";
 
 export default async function ModifyTextPage({ params }) {
-  const { boardName, pageId } = params;
+  const { boardName, pageId } = await params;
 
   const textData = await getDBText(boardName, pageId);
   if (!textData) { return <div className="container">We Cannot Find the Post Metadata.</div>; }
