@@ -10,7 +10,7 @@ import logger from "@/utils/logger";
 export async function GET(req, { params }) {
   try {
     const userData = await getUserv2();
-    const fileId = params.fileid;
+    const fileId = (await params).fileid;
     const result = await exportDriveFile(fileId);
     
     const { searchParams } = new URL(req.url);
